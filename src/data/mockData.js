@@ -1,9 +1,55 @@
 export const dashboardData = {
-  weather: { temp: '28°C', condition: 'Partly Cloudy', rainChance: '35%' },
-  riskAlert: 'Moderate drought risk in next 5 days',
-  cropStatus: 'Maize at flowering stage - healthy',
-  marketSnapshot: 'Tomato NPR 48/kg (+6%)',
-  recommendation: 'Irrigate early morning and apply mulch this week',
+  operationalReadiness: 76,
+  weather: {
+    temp: '28°C',
+    condition: 'Partly Cloudy',
+    rainChance: '35%',
+    humidity: '65%',
+    rainfall: '5mm',
+    wind: '14 km/h',
+  },
+  riskAlerts: [
+    { level: 'warning', text: 'Moderate drought risk in next 2 weeks' },
+    { level: 'info', text: 'Optimal planting window for monsoon crops' },
+  ],
+  cropStatus: {
+    health: 85,
+    growthStage: 'Vegetative',
+    harvestIn: '45 days',
+    pestRisk: 'Low',
+  },
+  marketSnapshot: {
+    price: 'NPR 2850',
+    unit: 'per quintal',
+    trend: '+8%',
+  },
+  recommendations: [
+    'Irrigate early morning to minimize evaporation loss.',
+    'Apply compost around maize rows before expected rainfall.',
+    'Watch for leaf blight signs in low-drainage zones.',
+  ],
+  islandRating: {
+    score: 3,
+    max: 5,
+    unlockText: 'Next capability pack unlocks at 4 stars',
+  },
+  missionSummary: {
+    completed: 2,
+    total: 3,
+    contracts: 1,
+    reputation: 72,
+  },
+  soil: {
+    moisture: 62,
+    ph: '6.4',
+    irrigationStatus: 'Next cycle in 10 hours',
+  },
+  financePanel: {
+    income: '$58,509',
+    expenses: '-$18,113',
+    profitPerMin: '$40,396',
+    trend: [22, 31, 28, 35, 41, 38, 44],
+  },
 };
 
 export const climateData = {

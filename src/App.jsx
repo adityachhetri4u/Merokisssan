@@ -1,9 +1,9 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import Navbar from './components/Navbar/Navbar';
-import Sidebar from './components/Sidebar/Sidebar';
 import Login from './pages/Login/Login';
 import Dashboard from './pages/Dashboard/Dashboard';
 import Climate from './pages/Climate/Climate';
+import Profile from './pages/Profile/Profile';
 import Irrigation from './pages/Irrigation/Irrigation';
 import Market from './pages/Market/Market';
 import Storage from './pages/Storage/Storage';
@@ -18,15 +18,14 @@ const navItems = [
   { path: '/finance', label: 'Finance & Risk' },
 ];
 
-const AppLayout = ({ children }) => (
-  <div className="min-h-screen bg-leaf-50">
-    <Navbar />
-    <div className="md:flex">
-      <Sidebar items={navItems} />
-      <main className="w-full p-4 md:p-6">{children}</main>
+const AppLayout = ({ children }) => {
+  return (
+    <div className="holo-shell min-h-screen">
+      <Navbar items={navItems} />
+      <main className="mx-auto w-full max-w-[1200px] px-3 pb-6 pt-4 md:px-4 md:pt-5 lg:px-5">{children}</main>
     </div>
-  </div>
-);
+  );
+};
 
 function App() {
   return (
@@ -38,6 +37,7 @@ function App() {
       <Route path="/market" element={<AppLayout><Market /></AppLayout>} />
       <Route path="/storage" element={<AppLayout><Storage /></AppLayout>} />
       <Route path="/finance" element={<AppLayout><Finance /></AppLayout>} />
+      <Route path="/profile" element={<AppLayout><Profile /></AppLayout>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
