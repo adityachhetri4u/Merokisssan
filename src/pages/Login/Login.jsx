@@ -24,7 +24,7 @@ const Login = () => {
     <div className="holo-shell flex min-h-screen items-center px-4 py-8 md:px-6">
       <div className="holo-panel mx-auto w-full max-w-6xl rounded-2xl p-6 md:p-8">
         <div className="mb-6 text-center md:mb-8">
-          <p className="mb-2 text-xs uppercase tracking-[0.28em] text-leaf-300">Agriculture Command Interface</p>
+          <p className="mb-2 text-base uppercase tracking-[0.28em] text-leaf-300">Agriculture Command Interface</p>
           <h1 className="text-3xl font-bold text-leaf-100 md:text-4xl">MeroKissan</h1>
           <p className="mt-2 text-leaf-200">AI-powered climate resilience and smart farm operations</p>
         </div>
@@ -61,7 +61,7 @@ const Login = () => {
                 Login
               </button>
             </div>
-            <p className="mt-3 text-sm text-leaf-200">
+            <p className="mt-3 text-base text-leaf-200">
               New user?{' '}
               <Link to="#" className="font-medium text-leaf-100 underline decoration-leaf-400 underline-offset-2">
                 Register

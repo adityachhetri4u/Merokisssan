@@ -13,14 +13,18 @@ const ClimateForecastChart = ({ data }) => {
   if (!data || !data.length) return null;
 
   return (
-    <div className="holo-card h-[260px]">
-      <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-leaf-300">
+    <div className="holo-card h-[360px] p-4">
+      <h3 className="text-[15px] font-semibold uppercase tracking-[0.12em] text-leaf-300">
         Seasonal Climate Forecast
       </h3>
-      <p className="mt-1 text-[11px] text-leaf-200">
+      <p className="mt-1 text-[14px] text-leaf-200">
         Monthly outlook for rainfall (mm) and temperature (°C)
       </p>
-      <div className="mt-3 h-[190px]">
+      <div className="mt-2 flex items-center gap-4 text-[14px] text-leaf-100/90">
+        <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-full bg-sky-400" /> Rainfall</span>
+        <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-full bg-orange-400" /> Temperature</span>
+      </div>
+      <div className="mt-3 h-[280px]">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
             <defs>
@@ -52,17 +56,19 @@ const ClimateForecastChart = ({ data }) => {
               axisLine={false}
             />
             <Tooltip
+              cursor={{ stroke: '#67e8f9', strokeOpacity: 0.25 }}
               contentStyle={{
                 backgroundColor: '#020617',
                 borderRadius: 8,
                 border: '1px solid rgba(148, 163, 184, 0.45)',
-                fontSize: 11,
+                fontSize: 12,
               }}
+              labelStyle={{ color: '#dbeafe', fontSize: 12 }}
             />
             <Legend
-              wrapperStyle={{ fontSize: 11, paddingTop: 4 }}
+              wrapperStyle={{ fontSize: 11, paddingTop: 6 }}
               iconType="circle"
-              formatter={(value) => <span className="text-[11px] text-slate-300">{value}</span>}
+              formatter={(value) => <span className="text-[14px] text-slate-300">{value}</span>}
             />
             <Area
               yAxisId="left"

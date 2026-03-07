@@ -149,7 +149,7 @@ const CardNav = ({
         <div className="card-nav-top absolute inset-x-0 top-0 z-[2] flex h-[58px] items-center justify-between gap-3 px-3 pt-2 pb-1 md:px-4">
           {/* Left: Logo / App name */}
           <div className="flex items-center">
-            <span className="rounded-md border border-[#58f5a9]/40 bg-[#0e2a45] px-3 py-1 text-sm font-semibold tracking-[0.08em] text-[#d8fff0]">
+            <span className="rounded-md border border-[#58f5a9]/40 bg-[#0e2a45] px-3 py-1 text-base font-semibold tracking-[0.08em] text-[#d8fff0]">
               MEROKISSAN
             </span>
           </div>
@@ -164,7 +164,7 @@ const CardNav = ({
               />
               <input
                 type="text"
-                className="holo-input h-9 w-full rounded-full border-[#58f5a9]/35 bg-[#0c2a43]/80 pl-10 pr-4 text-sm"
+                className="holo-input h-9 w-full rounded-full border-[#58f5a9]/35 bg-[#0c2a43]/80 pl-10 pr-4 text-base"
                 placeholder="Search crops, alerts, modules..."
                 aria-label="Search"
               />
@@ -194,7 +194,7 @@ const CardNav = ({
             {/* Optional profile avatar */}
               <Link
                 to="/profile"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#58f5a9]/45 bg-[#0e2238]/80 text-[11px] font-semibold text-[#d8fff0] transition hover:border-[#8fffc6]"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#58f5a9]/45 bg-[#0e2238]/80 text-[14px] font-semibold text-[#d8fff0] transition hover:border-[#8fffc6]"
                 aria-label="Profile"
               >
                 MK
@@ -252,7 +252,7 @@ const CardNav = ({
                 {item.links?.map((lnk, i) => (
                   <Link
                     key={`${lnk.label}-${i}`}
-                    className="nav-card-link inline-flex cursor-pointer items-center gap-[6px] text-[12px] no-underline transition-colors duration-200 hover:text-[#b9ffd6] md:text-[12px]"
+                    className="nav-card-link inline-flex cursor-pointer items-center gap-[6px] text-[14px] no-underline transition-colors duration-200 hover:text-[#b9ffd6] md:text-[14px]"
                     to={lnk.href || '/dashboard'}
                     aria-label={lnk.ariaLabel}
                     onClick={() => {

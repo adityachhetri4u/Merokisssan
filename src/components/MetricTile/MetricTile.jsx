@@ -7,11 +7,11 @@ const toneClassMap = {
 const MetricTile = ({ label, value, icon: Icon, tone = 'blue' }) => {
   return (
     <div className={`rounded-md border px-2.5 py-2 ${toneClassMap[tone] || toneClassMap.blue}`}>
-      <div className="mb-1 flex items-center gap-1.5 text-[11px] uppercase tracking-[0.08em] opacity-90">
+      <div className="mb-1 flex items-center gap-1.5 text-[14px] uppercase tracking-[0.08em] opacity-90">
         {Icon ? <Icon size={12} aria-hidden="true" /> : null}
         <span>{label}</span>
       </div>
-      <p className="text-sm font-semibold leading-none">{value}</p>
+      <p className="text-base font-semibold leading-none">{value}</p>
     </div>
   );
 };

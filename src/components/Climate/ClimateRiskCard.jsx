@@ -12,26 +12,26 @@ const barColorMap = {
 
 const ClimateRiskCard = ({ title, risks }) => {
   return (
-    <div className="holo-card">
-      <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-leaf-300">{title}</h3>
-      <div className="mt-3 space-y-2.5">
+    <div className="holo-card p-4">
+      <h3 className="text-[15px] font-semibold uppercase tracking-[0.12em] text-leaf-300">{title}</h3>
+      <div className="mt-3 space-y-3">
         {risks.map((risk) => {
           const levelKey = (risk.level || 'low').toLowerCase();
           return (
-            <div key={risk.label} className="space-y-1.5">
-              <div className="flex items-center justify-between text-[11px] text-leaf-100">
-                <span>{risk.label}</span>
-                <span className="text-leaf-200">{risk.value}%</span>
+            <div key={risk.label} className="space-y-2 rounded-lg border border-leaf-300/25 bg-[#073055]/70 p-2.5">
+              <div className="flex items-center justify-between text-[14px] text-leaf-100">
+                <span className="font-semibold">{risk.label}</span>
+                <span className="text-white">{risk.value}% Risk</span>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <div className="h-2 flex-1 overflow-hidden rounded bg-leaf-900/60">
+                <div className="h-2.5 flex-1 overflow-hidden rounded bg-leaf-900/60">
                   <div
-                    className={`h-2 ${barColorMap[levelKey] || barColorMap.low}`}
+                    className={`h-2.5 ${barColorMap[levelKey] || barColorMap.low}`}
                     style={{ width: `${Math.min(Math.max(risk.value, 0), 100)}%` }}
                   />
                 </div>
                 <span
-                  className={`inline-flex min-w-[58px] items-center justify-center rounded-full border px-2 py-0.5 text-[10px] uppercase tracking-[0.12em] ${
+                  className={`inline-flex min-w-[64px] items-center justify-center rounded-full border px-2 py-0.5 text-[14px] font-medium uppercase tracking-[0.12em] ${
                     levelColorMap[levelKey] || levelColorMap.low
                   }`}
                 >

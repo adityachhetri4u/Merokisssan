@@ -1,167 +1,220 @@
-import DashboardCard from '../../components/DashboardCard/DashboardCard';
+import {
+  FiActivity,
+  FiAlertTriangle,
+  FiCalendar,
+  FiClock,
+  FiDollarSign,
+  FiMapPin,
+  FiPackage,
+  FiTruck,
+  FiTrendingUp,
+} from 'react-icons/fi';
+import DemandInsightCard from '../../components/Market/DemandInsightCard';
+import MarketAlertCard from '../../components/Market/MarketAlertCard';
+import MarketMetricCard from '../../components/Market/MarketMetricCard';
+import MarketTrendCard from '../../components/Market/MarketTrendCard';
+import PriceCard from '../../components/Market/PriceCard';
+import TransportOptionCard from '../../components/Market/TransportOptionCard';
 import { marketData } from '../../data/mockData';
 
 const Market = () => {
-  const maxPrice = Math.max(...marketData.predictedPrices.map((item) => item.price));
+  const bestPriceEntry = marketData.predictedPrices.reduce((best, current) => (current.price > best.price ? current : best), marketData.predictedPrices[0]);
+  const averagePrice = Math.round(marketData.predictedPrices.reduce((sum, item) => sum + item.price, 0) / marketData.predictedPrices.length);
+
+  const priceCards = [
+    { market: 'Kathmandu', price: 52, trend: '+4%' },
+    { market: 'Bharatpur', price: 47, trend: '-2%' },
+    { market: 'Pokhara', price: 50, trend: '+1%' },
+  ];
+
+  const demandInsights = [
+    { title: 'Fresh Vegetables', window: '3-5 days', tone: 'green' },
+    { title: 'Grains', window: '7-10 days', tone: 'blue' },
+    { title: 'Fruits', window: 'Immediate', tone: 'amber' },
+  ];
+
+  const marketAlerts = [
+    { title: 'Price Drop', message: 'Tomato prices down 12% in Pokhara.', tone: 'warning' },
+    { title: 'Opportunity', message: 'Organic produce demand high in Kathmandu.', tone: 'opportunity' },
+    { title: 'Update', message: 'New market opening in Bharatpur next week.', tone: 'info' },
+  ];
+
+  const transportOptions = [
+    { name: 'Local Truck', cost: 'Cost: NPR 15/km', detail: 'Capacity: 2 tons', status: 'Available' },
+    { name: 'Co-op Transport', cost: 'Flat Rate: NPR 800', detail: 'Schedule: Tuesday', status: 'Scheduled' },
+    { name: 'Cold Chain', cost: 'Cost: NPR 25/km', detail: 'Type: Refrigerated', status: 'Premium' },
+  ];
+
+  const priceTrends = [
+    { crop: 'Soybean', trend: '↑ 8%' },
+    { crop: 'Wheat', trend: '↑ 5%' },
+    { crop: 'Maize', trend: '↓ 3%' },
+    { crop: 'Rice', trend: '→ Stable' },
+  ];
+
+  const topMetrics = [
+    {
+      label: 'Best Market Price',
+      value: `NPR ${bestPriceEntry.price}/kg`,
+      description: `${bestPriceEntry.market} leads current outlook`,
+      trend: '+4%',
+      tone: 'green',
+      icon: FiDollarSign,
+    },
+    {
+      label: 'Demand Window',
+      value: '3-5 days',
+      description: 'Fresh vegetables peak demand',
+      trend: 'High',
+      tone: 'amber',
+      icon: FiClock,
+    },
+    {
+      label: 'Estimated Net Profit',
+      value: 'NPR 12,800',
+      description: 'After transport and handling',
+      trend: '+8%',
+      tone: 'blue',
+      icon: FiTrendingUp,
+    },
+    {
+      label: 'Average Market Price',
+      value: `NPR ${averagePrice}/kg`,
+      description: 'Across nearby hubs',
+      trend: '+2%',
+      tone: 'blue',
+      icon: FiPackage,
+    },
+  ];
 
   return (
-    <section className="space-y-4">
+    <section className="space-y-6">
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="page-title">Market & Price Prediction</h2>
-        <p className="hidden text-[11px] uppercase tracking-[0.12em] text-leaf-300/80 sm:block">
-          Prices • Demand • Transport
+        <p className="hidden text-[14px] uppercase tracking-[0.12em] text-leaf-300/85 sm:block">
+          Market Overview • Demand & Pricing • Logistics & Transport
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-        {/* Main content */}
-        <div className="space-y-4 xl:col-span-7">
-          <div className="grid gap-4 lg:grid-cols-2">
-            <DashboardCard title="Predicted Crop Prices" delay={0.04}>
-              <div className="space-y-2">
-                {marketData.predictedPrices.map((item) => (
-                  <div key={item.market}>
-                    <div className="mb-1 flex justify-between text-sm text-leaf-100">
-                      <span>{item.market}</span>
-                      <span>NPR {item.price}/kg</span>
-                    </div>
-                    <div className="h-2 rounded bg-earth-200/20">
-                      <div
-                        className="h-2 rounded bg-earth-700"
-                        style={{ width: `${(item.price / maxPrice) * 100}%` }}
-                      />
-                    </div>
-                  </div>
+      <div className="space-y-2">
+        <p className="text-[14px] font-semibold uppercase tracking-[0.12em] text-leaf-300/85">Market Overview</p>
+      </div>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+        {topMetrics.map((metric) => (
+          <MarketMetricCard
+            key={metric.label}
+            icon={metric.icon}
+            label={metric.label}
+            value={metric.value}
+            description={metric.description}
+            trend={metric.trend}
+            tone={metric.tone}
+          />
+        ))}
+      </div>
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="space-y-6 lg:col-span-2">
+          <div className="space-y-3">
+            <p className="text-[14px] font-semibold uppercase tracking-[0.12em] text-leaf-300/85">Demand & Pricing</p>
+
+            <div className="rounded-xl border border-leaf-300/30 bg-[#06213f]/80 p-4">
+              <h3 className="mb-3 inline-flex items-center gap-2 text-[15px] font-semibold uppercase tracking-[0.1em] text-leaf-200">
+                <FiDollarSign size={14} aria-hidden="true" /> Predicted Crop Prices
+              </h3>
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+                {priceCards.map((item) => (
+                  <PriceCard key={item.market} market={item.market} price={item.price} trend={item.trend} />
                 ))}
               </div>
-            </DashboardCard>
+            </div>
 
-            <DashboardCard title="Nearby Market Prices" delay={0.08}>
-              <ul className="space-y-2 text-sm text-leaf-100">
-                {marketData.nearbyPrices.map((item) => (
-                  <li key={item.market} className="flex justify-between rounded border border-leaf-500/30 bg-leaf-900/40 px-3 py-2">
-                    <span>{item.market}</span>
-                    <span className="font-medium">{item.price}</span>
-                  </li>
+            <div className="rounded-xl border border-leaf-300/30 bg-[#06213f]/80 p-4">
+              <h3 className="mb-3 inline-flex items-center gap-2 text-[15px] font-semibold uppercase tracking-[0.1em] text-leaf-200">
+                <FiActivity size={14} aria-hidden="true" /> Demand Forecast
+              </h3>
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+                {demandInsights.map((item) => (
+                  <DemandInsightCard key={item.title} title={item.title} window={item.window} tone={item.tone} />
                 ))}
-              </ul>
-            </DashboardCard>
+              </div>
+            </div>
           </div>
 
-          <DashboardCard title="Demand Forecast" delay={0.12}>
-            <div className="space-y-3">
-              <p className="text-leaf-100">{marketData.demandForecast}</p>
-              <div className="rounded border border-earth-500/40 bg-earth-900/40 p-3">
-                <p className="text-xs text-leaf-200">Peak demand expected for:</p>
-                <ul className="mt-2 space-y-1 text-sm text-leaf-100">
-                  <li>• Fresh vegetables: Next 3-5 days</li>
-                  <li>• Grains: 7-10 days</li>
-                  <li>• Fruits: Immediate to 2 days</li>
-                </ul>
-              </div>
-            </div>
-          </DashboardCard>
+          <div className="space-y-3">
+            <p className="text-[14px] font-semibold uppercase tracking-[0.12em] text-leaf-300/85">Selling Recommendation</p>
 
-          <DashboardCard title="Best Market Recommendation" delay={0.16}>
-            <div className="space-y-3">
-              <p className="text-lg font-medium text-earth-300">{marketData.bestMarket}</p>
-              <div className="grid gap-2 text-sm">
-                <div className="flex justify-between rounded border border-leaf-500/30 bg-leaf-900/40 p-2">
-                  <span className="text-leaf-200">Distance</span>
-                  <span className="text-leaf-50">32 km</span>
+            <div className="rounded-xl border border-emerald-300/35 bg-emerald-500/10 p-4">
+              <h3 className="mb-2 inline-flex items-center gap-2 text-[15px] font-semibold uppercase tracking-[0.1em] text-emerald-100">
+                <FiMapPin size={14} aria-hidden="true" /> Best Market Opportunity
+              </h3>
+              <p className="text-xl font-semibold text-white">Kathmandu</p>
+              <div className="mt-3 grid grid-cols-1 gap-2 md:grid-cols-3">
+                <div className="rounded-lg border border-leaf-300/30 bg-[#06213f]/75 p-2.5 text-[14px] text-leaf-100">
+                  <p className="text-[14px] text-leaf-200">Distance</p>
+                  <p className="mt-1 font-semibold text-white">32 km</p>
                 </div>
-                <div className="flex justify-between rounded border border-leaf-500/30 bg-leaf-900/40 p-2">
-                  <span className="text-leaf-200">Est. Transport Cost</span>
-                  <span className="text-leaf-50">NPR 1,200</span>
+                <div className="rounded-lg border border-leaf-300/30 bg-[#06213f]/75 p-2.5 text-[14px] text-leaf-100">
+                  <p className="text-[14px] text-leaf-200">Transport Cost</p>
+                  <p className="mt-1 font-semibold text-white">NPR 1,200</p>
                 </div>
-                <div className="flex justify-between rounded border border-earth-500/40 bg-earth-900/40 p-2">
-                  <span className="text-leaf-200">Net Profit (est.)</span>
-                  <span className="font-medium text-earth-300">NPR 12,800</span>
+                <div className="rounded-lg border border-emerald-300/30 bg-emerald-500/15 p-2.5 text-[14px] text-emerald-100">
+                  <p className="text-[14px]">Estimated Net Profit</p>
+                  <p className="mt-1 text-[20px] font-semibold">NPR 12,800</p>
                 </div>
               </div>
             </div>
-          </DashboardCard>
+          </div>
         </div>
 
-        {/* Sidebar */}
-        <div className="space-y-4 xl:col-span-5">
-          <DashboardCard title="Market Alerts" delay={0.20}>
-            <ul className="space-y-2 text-[11px] text-leaf-100">
-              <li className="rounded border border-yellow-500/40 bg-yellow-900/30 px-2.5 py-2">
-                <span className="font-semibold text-yellow-300">Price Drop:</span> Tomato prices down 12% in Pokhara market
-              </li>
-              <li className="rounded border border-earth-500/40 bg-earth-900/35 px-2.5 py-2">
-                <span className="font-semibold text-earth-300">Opportunity:</span> High demand for organic produce in Kathmandu
-              </li>
-              <li className="rounded border border-leaf-500/30 bg-leaf-900/35 px-2.5 py-2">
-                <span className="font-semibold text-leaf-300">Update:</span> New market opening in Bharatpur next week
-              </li>
-            </ul>
-          </DashboardCard>
+        <div className="space-y-6 lg:col-span-1">
+          <div className="space-y-3">
+            <p className="text-[14px] font-semibold uppercase tracking-[0.12em] text-leaf-300/85">Logistics & Transport</p>
 
-          <DashboardCard title="Transport Options" delay={0.24}>
-            <div className="space-y-2 text-sm">
-              <div className="rounded border border-leaf-500/30 bg-leaf-900/40 p-3">
-                <div className="flex items-center justify-between">
-                  <span className="font-medium text-leaf-50">Local Truck Service</span>
-                  <span className="text-xs text-earth-300">Available</span>
-                </div>
-                <p className="mt-1 text-xs text-leaf-200">NPR 15/km • 2-ton capacity</p>
-              </div>
-              <div className="rounded border border-leaf-500/30 bg-leaf-900/40 p-3">
-                <div className="flex items-center justify-between">
-                  <span className="font-medium text-leaf-50">Co-op Transport</span>
-                  <span className="text-xs text-earth-300">Scheduled</span>
-                </div>
-                <p className="mt-1 text-xs text-leaf-200">NPR 800 flat rate • Every Tuesday</p>
-              </div>
-              <div className="rounded border border-leaf-500/30 bg-leaf-900/40 p-3">
-                <div className="flex items-center justify-between">
-                  <span className="font-medium text-leaf-50">Cold Chain</span>
-                  <span className="text-xs text-yellow-300">Premium</span>
-                </div>
-                <p className="mt-1 text-xs text-leaf-200">NPR 25/km • Refrigerated</p>
+            <div className="rounded-xl border border-leaf-300/30 bg-[#06213f]/80 p-4">
+              <h3 className="mb-3 inline-flex items-center gap-2 text-[15px] font-semibold uppercase tracking-[0.1em] text-leaf-200">
+                <FiAlertTriangle size={14} aria-hidden="true" /> Market Alerts
+              </h3>
+              <div className="space-y-2">
+                {marketAlerts.map((alert) => (
+                  <MarketAlertCard key={alert.title} title={alert.title} message={alert.message} tone={alert.tone} />
+                ))}
               </div>
             </div>
-          </DashboardCard>
 
-          <DashboardCard title="Market Calendar" delay={0.28}>
-            <div className="space-y-2 text-xs text-leaf-100">
-              <div className="rounded bg-leaf-900/40 p-2">
-                <p className="font-medium text-leaf-50">This Week</p>
-                <p className="mt-1 text-leaf-200">Kalimati - Daily (5 AM - 10 AM)</p>
-              </div>
-              <div className="rounded bg-leaf-900/40 p-2">
-                <p className="font-medium text-leaf-50">Weekend Market</p>
-                <p className="mt-1 text-leaf-200">Chitwan Bazaar - Sat & Sun</p>
-              </div>
-              <div className="rounded bg-earth-900/40 p-2">
-                <p className="font-medium text-earth-300">Special Event</p>
-                <p className="mt-1 text-leaf-200">Organic Fair - March 15-17</p>
+            <div className="rounded-xl border border-leaf-300/30 bg-[#06213f]/80 p-4">
+              <h3 className="mb-3 inline-flex items-center gap-2 text-[15px] font-semibold uppercase tracking-[0.1em] text-leaf-200">
+                <FiTruck size={14} aria-hidden="true" /> Transport Options
+              </h3>
+              <div className="space-y-2">
+                {transportOptions.map((option) => (
+                  <TransportOptionCard key={option.name} option={option} />
+                ))}
               </div>
             </div>
-          </DashboardCard>
 
-          <DashboardCard title="Price Trends (7 Days)" delay={0.32}>
-            <div className="space-y-2 text-xs">
-              <div className="flex items-center justify-between">
-                <span className="text-leaf-200">Soybean</span>
-                <span className="font-medium text-earth-300">↑ 8%</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-leaf-200">Wheat</span>
-                <span className="font-medium text-earth-300">↑ 5%</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-leaf-200">Maize</span>
-                <span className="font-medium text-red-300">↓ 3%</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-leaf-200">Rice</span>
-                <span className="font-medium text-leaf-300">→ Stable</span>
+            <div className="rounded-xl border border-leaf-300/30 bg-[#06213f]/80 p-4">
+              <h3 className="mb-3 inline-flex items-center gap-2 text-[15px] font-semibold uppercase tracking-[0.1em] text-leaf-200">
+                <FiCalendar size={14} aria-hidden="true" /> Market Calendar
+              </h3>
+              <ul className="space-y-2 text-[14px] text-leaf-100">
+                <li className="rounded-lg border border-leaf-300/25 bg-[#073055]/70 px-2.5 py-2">This Week: Kalimati (Daily, 5 AM - 10 AM)</li>
+                <li className="rounded-lg border border-leaf-300/25 bg-[#073055]/70 px-2.5 py-2">Weekend: Chitwan Bazaar (Sat and Sun)</li>
+                <li className="rounded-lg border border-amber-300/30 bg-amber-500/10 px-2.5 py-2">Special Event: Organic Fair (March 15-17)</li>
+              </ul>
+            </div>
+
+            <div className="rounded-xl border border-leaf-300/30 bg-[#06213f]/80 p-4">
+              <h3 className="mb-3 inline-flex items-center gap-2 text-[15px] font-semibold uppercase tracking-[0.1em] text-leaf-200">
+                <FiTrendingUp size={14} aria-hidden="true" /> Price Trends
+              </h3>
+              <div className="space-y-2">
+                {priceTrends.map((item) => (
+                  <MarketTrendCard key={item.crop} crop={item.crop} trend={item.trend} />
+                ))}
               </div>
             </div>
-          </DashboardCard>
+          </div>
         </div>
       </div>
     </section>

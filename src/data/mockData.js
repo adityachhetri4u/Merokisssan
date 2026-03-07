@@ -184,3 +184,88 @@ export const financeData = {
     'Seed bank credit: NPR 5,000 (Available)',
   ],
 };
+
+export const farmerProfileData = {
+  overview: {
+    name: 'Arjun Karki',
+    location: 'Chitwan, Nepal',
+    farmType: 'Mixed Crops (Rice, Mustard, Soybean)',
+    experienceYears: '9 years',
+    soilType: 'Sandy loam, pH 6.4',
+    irrigationSystem: 'Drip and canal-assisted irrigation',
+    certificationStatus: 'GAP Compliant (2025)',
+    cooperativeMembership: 'Bharatpur Agri Cooperative',
+    memberSince: '2019',
+    farmSize: '4.8 ha',
+    cropTypes: 'Rice, Mustard, Soybean',
+    photo: '/images/user-profile.png',
+  },
+  landProfile: {
+    photo: '/images/land-profile.png',
+    blockName: 'Farm Block A and Block B',
+    totalArea: '4.8 ha',
+    soilCondition: 'Sandy loam with high organic matter in Block B',
+    irrigationCoverage: '82% (drip and canal)',
+    primaryWaterSource: 'Community canal and tube-well backup',
+    currentStage: 'Vegetative to flowering',
+    healthIndex: '84%',
+    pestPressure: 'Low to medium',
+    moisture: '68% and stable',
+    drainage: 'Moderate',
+    slope: '2.5% gentle',
+    lastSurvey: 'Feb 28, 2026',
+  },
+  statCards: [
+    { label: 'Total Land Area', value: '4.8 ha', trend: '+0.3 ha leased this season', tone: 'blue', icon: 'land' },
+    { label: 'Active Crop Fields', value: '7', trend: '2 fields nearing harvest', tone: 'green', icon: 'fields' },
+    { label: 'Average Yield', value: '4.6 t/ha', trend: '+9% vs last season', tone: 'green', icon: 'yield' },
+    { label: 'Water Efficiency', value: '82%', trend: 'Drip usage up 13%', tone: 'amber', icon: 'water' },
+  ],
+  activities: [
+    {
+      title: 'Irrigation completed in Block A',
+      description: 'Early morning cycle finished. Moisture target reached for rice bed.',
+      time: 'Today • 06:20 AM',
+      level: 'good',
+    },
+    {
+      title: 'Fertilizer applied to wheat field',
+      description: 'Nitrogen top-dress completed across 1.1 ha as scheduled.',
+      time: 'Yesterday • 04:10 PM',
+      level: 'good',
+    },
+    {
+      title: 'Soil moisture alert triggered',
+      description: 'Block C dipped below 54%. Suggested irrigation in next 8 hours.',
+      time: 'Yesterday • 11:40 AM',
+      level: 'warn',
+    },
+    {
+      title: 'Pest inspection completed',
+      description: 'No major infestation found. Preventive spray advised in low-lying area.',
+      time: '2 days ago • 09:35 AM',
+      level: 'info',
+    },
+  ],
+  crops: [
+    { name: 'Rice', area: '2.1 ha', stage: 'Vegetative', health: '86% (good)' },
+    { name: 'Mustard', area: '1.3 ha', stage: 'Flowering', health: '79% (stable)' },
+    { name: 'Soybean', area: '1.4 ha', stage: 'Pod fill', health: '82% (improving)' },
+  ],
+  equipment: [
+    { name: 'Tractor', status: 'Operational', usage: 'Used 4 hrs this week', icon: 'tractor' },
+    { name: 'Drip Irrigation System', status: 'Operational', usage: 'Coverage: 68% of farm', icon: 'drip' },
+    { name: 'Water Pump', status: 'Service due in 12 days', usage: 'Last run: 7 hrs', icon: 'pump' },
+    { name: 'Storage Facility', status: '72% capacity used', usage: 'Temp stable at 16C', icon: 'storage' },
+  ],
+  supportContacts: [
+    { label: 'Agri Officer', value: '+977-9800001234' },
+    { label: 'Co-op Center', value: 'Bharatpur Ward 4' },
+    { label: 'Emergency Pump Service', value: 'Open 24/7' },
+  ],
+  financials: [
+    { label: 'Seasonal Revenue', value: 'NPR 1,240,000', trend: '+11% vs previous season', tone: 'green', icon: 'revenue' },
+    { label: 'Input Costs', value: 'NPR 760,000', trend: '+4% fuel and labor cost', tone: 'amber', icon: 'cost' },
+    { label: 'Profit Margin', value: '38.7%', trend: '+5.2% operational gain', tone: 'blue', icon: 'profit' },
+  ],
+};

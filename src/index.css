@@ -60,7 +60,13 @@ h5 {
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background: radial-gradient(circle at 50% 10%, rgba(0, 228, 255, 0.08), transparent 40%);
+    background-image:
+      linear-gradient(rgba(2, 14, 44, 0.68), rgba(2, 14, 44, 0.68)),
+      url('/images/land-profile.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    opacity: 0.45;
   }
 
   .page-title {
@@ -239,6 +245,39 @@ h5 {
 
   .card-nav a {
     color: inherit;
+  }
+
+  .profile-swap-shell {
+    isolation: isolate;
+  }
+
+  .profile-swap-card {
+    transition: transform 360ms ease, opacity 280ms ease, filter 280ms ease;
+    will-change: transform, opacity;
+  }
+
+  .profile-swap-front {
+    z-index: 20;
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    filter: saturate(1);
+  }
+
+  .profile-swap-back {
+    z-index: 10;
+    opacity: 0.72;
+    transform: translateX(13%) scale(0.96);
+    filter: saturate(0.85);
+  }
+
+}
+
+@media (max-width: 767px) {
+  @layer components {
+    .profile-swap-back {
+      transform: translateX(6%) scale(0.97);
+      opacity: 0.78;
+    }
   }
 }
 

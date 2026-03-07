@@ -9,20 +9,11 @@ import Market from './pages/Market/Market';
 import Storage from './pages/Storage/Storage';
 import Finance from './pages/Finance/Finance';
 
-const navItems = [
-  { path: '/dashboard', label: 'Dashboard' },
-  { path: '/climate', label: 'Climate Intelligence' },
-  { path: '/irrigation', label: 'Irrigation & Water' },
-  { path: '/market', label: 'Market & Price' },
-  { path: '/storage', label: 'Storage & Post-Harvest' },
-  { path: '/finance', label: 'Finance & Risk' },
-];
-
 const AppLayout = ({ children }) => {
   return (
     <div className="holo-shell min-h-screen">
-      <Navbar items={navItems} />
-      <main className="mx-auto w-full max-w-[1600px] px-4 pb-6 pt-4 md:px-6 md:pt-5 lg:px-8">{children}</main>
+      <Navbar />
+  <main className="mx-auto w-full max-w-[1600px] px-4 pb-6 pt-4 md:px-6 md:pt-5 lg:px-8">{children}</main>
     </div>
   );
 };
