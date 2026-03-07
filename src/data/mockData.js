@@ -72,6 +72,31 @@ export const irrigationData = {
     'Mulch around root zone to retain moisture.',
     'Avoid midday irrigation to reduce evaporation.',
   ],
+  waterSources: [
+    { source: 'Tube Well', capacity: '50,000 L/day', status: 'Active' },
+    { source: 'Rain Harvesting', capacity: '15,000 L', status: 'Available' },
+    { source: 'Canal Supply', capacity: 'Variable', status: 'Seasonal' },
+  ],
+  irrigationSchedule: [
+    { zone: 'Zone A - Vegetables', nextIrrigation: 'Today 6:00 AM', duration: '45 min' },
+    { zone: 'Zone B - Cereals', nextIrrigation: 'Tomorrow 6:00 AM', duration: '60 min' },
+    { zone: 'Zone C - Fruits', nextIrrigation: 'In 2 days', duration: '30 min' },
+  ],
+  waterQuality: {
+    ph: '7.2',
+    salinity: 'Low',
+    status: 'Suitable for irrigation',
+  },
+  efficiencyMetrics: [
+    { metric: 'Water Use Efficiency', value: 78 },
+    { metric: 'System Performance', value: 85 },
+    { metric: 'Coverage Rate', value: 92 },
+  ],
+  costSavings: {
+    monthlyWaterCost: 'NPR 4,500',
+    potentialSavings: 'NPR 1,200',
+    savingsPercentage: '27%',
+  },
 };
 
 export const marketData = {
@@ -93,10 +118,69 @@ export const storageData = {
   storageOptions: ['Co-op Cold Store - 7 km', 'District Warehouse - 12 km', 'Private Silo - 5 km'],
   spoilageRisk: 'Low to moderate (22%)',
   dispatchTiming: 'Dispatch within 3 days for premium pricing.',
+  inventory: [
+    { crop: 'Soybean', quantity: '850 kg', storage: 'District Warehouse', status: 'Good' },
+    { crop: 'Wheat', quantity: '1200 kg', storage: 'Private Silo', status: 'Good' },
+    { crop: 'Maize', quantity: '450 kg', storage: 'Co-op Cold Store', status: 'Excellent' },
+  ],
+  storageConditions: {
+    temperature: '18°C',
+    humidity: '45%',
+    status: 'Optimal',
+  },
+  qualityMetrics: [
+    { metric: 'Overall Quality', value: 92 },
+    { metric: 'Moisture Level', value: 12 },
+    { metric: 'Pest Activity', value: 5 },
+  ],
+  postHarvestTips: [
+    'Ensure proper drying before storage',
+    'Regular pest monitoring required',
+    'Maintain temperature below 20°C',
+    'Check humidity levels weekly',
+  ],
+  costAnalysis: {
+    monthlyStorageFee: 'NPR 3,200',
+    transportCost: 'NPR 1,800',
+    totalMonthly: 'NPR 5,000',
+  },
 };
 
 export const financeData = {
   loanEligibility: 'Eligible up to NPR 150,000 (indicative)',
   microInsurance: ['Weather-index crop cover', 'Livestock health micro-plan'],
   advisory: 'Bundle insurance with seasonal loan to reduce risk exposure.',
+  financialSummary: {
+    totalIncome: 'NPR 285,000',
+    totalExpenses: 'NPR 142,500',
+    netProfit: 'NPR 142,500',
+    profitMargin: '50%',
+  },
+  recentTransactions: [
+    { date: '2026-03-05', description: 'Soybean Sale - Kathmandu Market', amount: '+45,000', type: 'income' },
+    { date: '2026-03-03', description: 'Fertilizer Purchase', amount: '-12,500', type: 'expense' },
+    { date: '2026-02-28', description: 'Seed Investment', amount: '-8,000', type: 'expense' },
+    { date: '2026-02-25', description: 'Wheat Sale - Local Market', amount: '+28,000', type: 'income' },
+  ],
+  loanDetails: {
+    activeLoans: 1,
+    totalBorrowed: 'NPR 100,000',
+    remainingBalance: 'NPR 65,000',
+    nextPayment: 'NPR 8,500 (Due: March 15)',
+    interestRate: '8.5% p.a.',
+  },
+  insurancePlans: [
+    { name: 'Crop Weather Insurance', coverage: 'NPR 200,000', premium: 'NPR 4,200/year', status: 'Active' },
+    { name: 'Equipment Protection', coverage: 'NPR 50,000', premium: 'NPR 2,100/year', status: 'Pending' },
+  ],
+  savingsGoal: {
+    target: 'NPR 250,000',
+    current: 'NPR 142,500',
+    percentage: 57,
+  },
+  subsidies: [
+    'Organic farming subsidy: NPR 15,000 (Applied)',
+    'Drip irrigation grant: NPR 25,000 (Approved)',
+    'Seed bank credit: NPR 5,000 (Available)',
+  ],
 };

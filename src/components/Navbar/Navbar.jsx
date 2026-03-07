@@ -45,7 +45,7 @@ const Navbar = ({ items }) => {
 
   return (
     <header className="holo-header relative z-20 w-full border-b border-leaf-300/30 bg-[#020e24]/95 bg-gradient-to-b from-[#020b1a] to-[#031633] pb-4 pt-4 backdrop-blur md:pb-6 md:pt-6">
-      <div className="mx-auto w-full max-w-[1200px] px-3 md:px-4">
+      <div className="mx-auto w-full max-w-[1600px] px-4 md:px-6 lg:px-8">
         <CardNav
           items={cardItems.length ? cardItems : items}
           baseColor="#031633"

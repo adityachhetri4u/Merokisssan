@@ -22,7 +22,7 @@ const AppLayout = ({ children }) => {
   return (
     <div className="holo-shell min-h-screen">
       <Navbar items={navItems} />
-      <main className="mx-auto w-full max-w-[1200px] px-3 pb-6 pt-4 md:px-4 md:pt-5 lg:px-5">{children}</main>
+      <main className="mx-auto w-full max-w-[1600px] px-4 pb-6 pt-4 md:px-6 md:pt-5 lg:px-8">{children}</main>
     </div>
   );
 };

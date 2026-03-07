@@ -156,15 +156,15 @@ const CardNav = ({
 
           {/* Center: Search bar (md and up) */}
           <div className="hidden flex-1 justify-center md:flex">
-            <div className="relative w-full max-w-md">
+            <div className="relative w-full max-w-2xl">
               <FiSearch
                 className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#7df7b7]"
-                size={14}
+                size={16}
                 aria-hidden="true"
               />
               <input
                 type="text"
-                className="holo-input h-9 w-full rounded-full border-[#58f5a9]/35 bg-[#0c2a43]/80 pl-9 pr-3 text-xs"
+                className="holo-input h-9 w-full rounded-full border-[#58f5a9]/35 bg-[#0c2a43]/80 pl-10 pr-4 text-sm"
                 placeholder="Search crops, alerts, modules..."
                 aria-label="Search"
               />
