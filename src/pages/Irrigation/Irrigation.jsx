@@ -1,8 +1,10 @@
+import { useState, useEffect } from 'react';
 import {
   FiActivity,
   FiAlertTriangle,
   FiCalendar,
   FiCloud,
+  FiCpu,
   FiDroplet,
   FiPlayCircle,
   FiSettings,
@@ -16,8 +18,34 @@ import QuickActionButton from '../../components/Irrigation/QuickActionButton';
 import StatusIndicatorRow from '../../components/Irrigation/StatusIndicatorRow';
 import WaterSourceCard from '../../components/Irrigation/WaterSourceCard';
 import { irrigationData } from '../../data/mockData';
+import { useWeather } from '../../hooks/useWeather';
+import { useAIAdvisory } from '../../hooks/useAIAdvisory';
+import { setWeatherCache, getFarmSettings } from '../../services/aiAdvisory';
 
 const Irrigation = () => {
+  const { weather } = useWeather();
+  const { fetchIrrigationAdvice, loading: aiLoading } = useAIAdvisory();
+  const [aiAdvice, setAiAdvice] = useState(null);
+  const farmSettings = getFarmSettings();
+
+  useEffect(() => {
+    if (weather) setWeatherCache(weather);
+  }, [weather]);
+
+  // Get AI irrigation advice when weather loads
+  useEffect(() => {
+    if (weather?.current) {
+      fetchIrrigationAdvice({
+        soilMoisture: irrigationData.soilMoisture,
+        weather: weather.current,
+        cropStage: 'Vegetative',
+        waterSource: farmSettings.irrigationType || 'Tube well',
+      }).then((result) => {
+        if (result) setAiAdvice(result);
+      });
+    }
+  }, [weather]);
+
   return (
     <section className="space-y-6">
       <div className="flex items-baseline justify-between gap-3">

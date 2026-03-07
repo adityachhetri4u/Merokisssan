@@ -1,8 +1,13 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
+import toast from 'react-hot-toast';
 
 const Login = () => {
   const navigate = useNavigate();
+  const { login, register } = useAuth();
+  const [isRegistering, setIsRegistering] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({
     farmerName: '',
     location: '',
@@ -15,9 +20,37 @@ const Login = () => {
 
   const handleChange = (key, value) => setForm((prev) => ({ ...prev, [key]: value }));
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    navigate('/dashboard');
+    setLoading(true);
+
+    try {
+      if (isRegistering) {
+        const { error } = await register(form.credential, form.password, {
+          farmerName: form.farmerName,
+          location: form.location,
+          cropType: form.cropType,
+          landSize: form.landSize,
+        });
+        if (error) {
+          toast.error(error.message || 'Registration failed');
+          return;
+        }
+        toast.success('Account created! Welcome to MeroKissan');
+      } else {
+        const { error } = await login(form.credential, form.password);
+        if (error) {
+          toast.error(error.message || 'Login failed');
+          return;
+        }
+        toast.success('Welcome back!');
+      }
+      navigate('/dashboard');
+    } catch (err) {
+      toast.error('Something went wrong. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -31,11 +64,14 @@ const Login = () => {
 
         <div className="grid gap-6 md:grid-cols-2">
           <form onSubmit={handleSubmit} className="holo-card" style={{ '--delay': '0.03s' }}>
-            <h2 className="mb-4 text-xl font-semibold text-leaf-100">Pilot Login</h2>
+            <h2 className="mb-4 text-xl font-semibold text-leaf-100">
+              {isRegistering ? 'Create Account' : 'Pilot Login'}
+            </h2>
             <div className="space-y-3">
               <input
                 className="holo-input"
-                placeholder="Phone or Email"
+                placeholder="Email"
+                type="email"
                 value={form.credential}
                 onChange={(e) => handleChange('credential', e.target.value)}
                 required
@@ -57,15 +93,26 @@ const Login = () => {
                 <option>Nepali</option>
                 <option>Hindi</option>
               </select>
-              <button className="holo-button w-full">
-                Login
+              <button className="holo-button w-full" disabled={loading}>
+                {loading ? (
+                  <span className="flex items-center justify-center gap-2">
+                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-leaf-100/30 border-t-leaf-100" />
+                    {isRegistering ? 'Creating account...' : 'Signing in...'}
+                  </span>
+                ) : (
+                  isRegistering ? 'Create Account' : 'Login'
+                )}
               </button>
             </div>
             <p className="mt-3 text-base text-leaf-200">
-              New user?{' '}
-              <Link to="#" className="font-medium text-leaf-100 underline decoration-leaf-400 underline-offset-2">
-                Register
-              </Link>
+              {isRegistering ? 'Already have an account?' : 'New user?'}{' '}
+              <button
+                type="button"
+                onClick={() => setIsRegistering(!isRegistering)}
+                className="font-medium text-leaf-100 underline decoration-leaf-400 underline-offset-2"
+              >
+                {isRegistering ? 'Login' : 'Register'}
+              </button>
             </p>
           </form>
 

@@ -5,6 +5,7 @@ import {
   FiDollarSign,
   FiDroplet,
   FiLayers,
+  FiLogOut,
   FiPieChart,
   FiTruck,
   FiTrendingUp,
@@ -20,6 +21,9 @@ import FarmStatCard from '../../components/Profile/FarmStatCard';
 import LandProfileCard from '../../components/Profile/LandProfileCard';
 import SupportContactsCard from '../../components/Profile/SupportContactsCard';
 import { farmerProfileData } from '../../data/mockData';
+import { useAuth } from '../../context/AuthContext';
+import { useNavigate } from 'react-router-dom';
+import toast from 'react-hot-toast';
 
 const statIconMap = {
   land: FiLayers,
@@ -46,6 +50,15 @@ const activityLevelClassMap = {
 
 const Profile = () => {
   const [activeTopCard, setActiveTopCard] = useState('farmer');
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    await logout();
+    toast.success('Logged out');
+    navigate('/');
+  };
+
   const activityItems = farmerProfileData.activities.map((item) => ({
     ...item,
     levelClass: activityLevelClassMap[item.level] || activityLevelClassMap.info,
@@ -60,9 +73,17 @@ const Profile = () => {
     <section className="space-y-6">
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="page-title">Farmer Profile Dashboard</h2>
-        <p className="hidden text-[14px] uppercase tracking-[0.12em] text-leaf-300/85 sm:block">
-          Operations • Analytics • Resources
-        </p>
+        <div className="flex items-center gap-3">
+          <p className="hidden text-[14px] uppercase tracking-[0.12em] text-leaf-300/85 sm:block">
+            Operations • Analytics • Resources
+          </p>
+          <button
+            onClick={handleLogout}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-1.5 text-[12px] font-medium text-rose-300 transition hover:bg-rose-500/20"
+          >
+            <FiLogOut size={13} /> Logout
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">

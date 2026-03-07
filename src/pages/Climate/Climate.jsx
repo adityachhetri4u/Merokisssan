@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import ClimateMetricCard from '../../components/Climate/ClimateMetricCard';
 import ClimateForecastChart from '../../components/Climate/ClimateForecastChart';
 import ClimateRiskCard from '../../components/Climate/ClimateRiskCard';
@@ -5,8 +6,12 @@ import AdvisoryCard from '../../components/Climate/AdvisoryCard';
 import ClimateInsightCard from '../../components/Climate/ClimateInsightCard';
 import { FiCloud, FiCpu, FiFlag } from 'react-icons/fi';
 import { climateData } from '../../data/mockData';
+import { useClimateHistory, useWeather } from '../../hooks/useWeather';
+import { useAIAdvisory } from '../../hooks/useAIAdvisory';
+import { LoadingSkeleton } from '../../components/LoadingSkeleton/LoadingSkeleton';
+import { setWeatherCache, getFarmSettings } from '../../services/aiAdvisory';
 
-const forecastSeries = [
+const fallbackForecast = [
   { month: 'Jan', rainfall: 32, temperature: 18 },
   { month: 'Feb', rainfall: 40, temperature: 20 },
   { month: 'Mar', rainfall: 55, temperature: 23 },
@@ -55,11 +60,56 @@ const aiAdvisoryInsights = [
 ];
 
 const Climate = () => {
-  const riskItems = [
-    { label: 'Heat Stress', value: climateData.riskLevels[0].value, level: 'High' },
-    { label: 'Drought Risk', value: climateData.riskLevels[1].value, level: 'Medium' },
-    { label: 'Pest Climate Risk', value: climateData.riskLevels[2].value, level: 'Low' },
-  ];
+  const { data: climateHistory, loading: historyLoading } = useClimateHistory();
+  const { weather } = useWeather();
+  const { fetchPestRisk, loading: aiLoading } = useAIAdvisory();
+  const [aiAdvisory, setAiAdvisory] = useState(climateData.advisory);
+  const farmSettings = getFarmSettings();
+
+  useEffect(() => {
+    if (weather) setWeatherCache(weather);
+  }, [weather]);
+
+  const forecastSeries = climateHistory || fallbackForecast;
+
+  // Generate AI-powered pest risk analysis
+  useEffect(() => {
+    if (weather?.current) {
+      fetchPestRisk({
+        weather: weather.current,
+        crop: farmSettings.crop || 'Mixed crops',
+        location: farmSettings.location || 'Chitwan, Nepal',
+        season: 'Current',
+      }).then((result) => {
+        if (result) setAiAdvisory(result);
+      });
+    }
+  }, [weather]);
+
+  // Compute dynamic risk levels from live weather
+  const riskItems = weather?.current
+    ? [
+        {
+          label: 'Heat Stress',
+          value: Math.min(100, Math.round((weather.current.tempRaw / 40) * 100)),
+          level: weather.current.tempRaw > 35 ? 'High' : weather.current.tempRaw > 28 ? 'Medium' : 'Low',
+        },
+        {
+          label: 'Drought Risk',
+          value: Math.max(0, Math.round(100 - weather.current.humidityRaw)),
+          level: weather.current.humidityRaw < 40 ? 'High' : weather.current.humidityRaw < 60 ? 'Medium' : 'Low',
+        },
+        {
+          label: 'Pest Climate Risk',
+          value: weather.current.humidityRaw > 70 ? 65 : 35,
+          level: weather.current.humidityRaw > 70 ? 'Medium' : 'Low',
+        },
+      ]
+    : [
+        { label: 'Heat Stress', value: climateData.riskLevels[0].value, level: 'High' },
+        { label: 'Drought Risk', value: climateData.riskLevels[1].value, level: 'Medium' },
+        { label: 'Pest Climate Risk', value: climateData.riskLevels[2].value, level: 'Low' },
+      ];
 
   return (
     <section className="space-y-6">
@@ -87,21 +137,21 @@ const Climate = () => {
         />
         <ClimateMetricCard
           title="Heat Stress Risk"
-          value={`${climateData.riskLevels[0].value}%`}
+          value={riskItems[0].level}
           unit="next 10 days"
-          status="high"
-          progress={70}
-          description="Threshold breach expected on 3 upcoming days."
+          status={riskItems[0].level.toLowerCase()}
+          progress={riskItems[0].value}
+          description={`Heat index at ${riskItems[0].value}%. ${weather?.current ? 'Based on live data.' : 'Based on historical data.'}`}
           icon="heat"
           emphasis
         />
         <ClimateMetricCard
           title="Drought Risk"
-          value={`${climateData.riskLevels[1].value}%`}
+          value={`${riskItems[1].value}%`}
           unit="seasonal"
-          status="medium"
-          progress={55}
-          description="Moisture deficit risk remains elevated this season."
+          status={riskItems[1].level.toLowerCase()}
+          progress={riskItems[1].value}
+          description={`${weather?.current ? 'Live humidity: ' + weather.current.humidity + '.' : 'Moisture deficit risk remains elevated this season.'}`}
           icon="drought"
           emphasis
         />
@@ -113,7 +163,14 @@ const Climate = () => {
           <div className="space-y-2">
             <h3 className="text-[14px] font-semibold uppercase tracking-[0.12em] text-leaf-300">Climate Forecast</h3>
           </div>
-          <ClimateForecastChart data={forecastSeries} />
+          {historyLoading ? (
+            <div className="holo-card">
+              <p className="mb-2 text-[10px] uppercase tracking-[0.1em] text-leaf-300">Loading climate data...</p>
+              <LoadingSkeleton lines={6} />
+            </div>
+          ) : (
+            <ClimateForecastChart data={forecastSeries} />
+          )}
 
           <ClimateInsightCard
             title="Seasonal Climate Summary"
@@ -130,7 +187,7 @@ const Climate = () => {
 
           <ClimateRiskCard title="Climate Risk Alerts" risks={riskItems} />
 
-          <ClimateInsightCard title="AI Crop Advisory" icon={FiCpu} items={[climateData.advisory, ...aiAdvisoryInsights]} tone="green" />
+          <ClimateInsightCard title="AI Crop Advisory" icon={FiCpu} items={[aiAdvisory, ...aiAdvisoryInsights]} tone="green" />
         </div>
       </div>
 

@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import { dashboardData } from '../../data/mockData';
 import {
   FiActivity,
@@ -15,8 +16,51 @@ import FinancialChartCard from '../../components/Dashboard/FinancialChartCard';
 import HealthStatusCard from '../../components/Dashboard/HealthStatusCard';
 import MetricCard from '../../components/Dashboard/MetricCard';
 import WeatherCard from '../../components/Dashboard/WeatherCard';
+import { useWeather } from '../../hooks/useWeather';
+import { useAIAdvisory } from '../../hooks/useAIAdvisory';
+import { setWeatherCache, getFarmSettings } from '../../services/aiAdvisory';
 
 const Dashboard = () => {
+  const { weather, loading: weatherLoading, error: weatherError, refresh: refreshWeather } = useWeather();
+  const { advisory, loading: aiLoading, fetchAdvisory } = useAIAdvisory();
+  const [aiRecommendations, setAiRecommendations] = useState(dashboardData.recommendations);
+  const farmSettings = getFarmSettings();
+
+  // Push live weather to the AI cache so chatbot + advisory can use it
+  useEffect(() => {
+    if (weather) setWeatherCache(weather);
+  }, [weather]);
+
+  const liveWeather = weather?.current || null;
+  const dailyForecast = weather?.daily || [];
+
+  const displayWeather = {
+    temp: liveWeather?.temp || dashboardData.weather.temp,
+    humidity: liveWeather?.humidity || dashboardData.weather.humidity,
+    rainChance: dailyForecast[0] ? `${dailyForecast[0].rainChance}%` : dashboardData.weather.rainChance,
+    condition: liveWeather?.condition || dashboardData.weather.condition,
+    wind: liveWeather?.wind || dashboardData.weather.wind,
+    rainfall: liveWeather?.rainfall || dashboardData.weather.rainfall,
+  };
+
+  // Fetch AI advisory when weather data is available
+  useEffect(() => {
+    if (liveWeather && !advisory) {
+      fetchAdvisory({
+        weather: displayWeather,
+        crop: farmSettings.crop || dashboardData.cropStatus.growthStage,
+        soilMoisture: dashboardData.soil.moisture,
+        soilPh: dashboardData.soil.ph,
+        location: farmSettings.location || 'Chitwan, Nepal',
+      }).then((result) => {
+        if (result) {
+          const lines = result.split('\n').filter((l) => l.trim());
+          setAiRecommendations(lines.slice(0, 4));
+        }
+      });
+    }
+  }, [liveWeather]);
+
   const readiness = dashboardData.operationalReadiness;
   const topMetrics = [
     { label: 'Farm Health', value: `${dashboardData.cropStatus.health}%`, trend: '+3%', icon: FiActivity, tone: 'green' },
@@ -65,7 +109,7 @@ const Dashboard = () => {
 
           <div className="space-y-2">
             <p className="text-[14px] font-semibold uppercase tracking-[0.12em] text-leaf-300/85">Weather</p>
-            <WeatherCard weather={dashboardData.weather} />
+            <WeatherCard weather={displayWeather} />
           </div>
 
           <div className="space-y-2">
@@ -80,7 +124,7 @@ const Dashboard = () => {
         <div className="space-y-6 lg:col-span-1">
           <div className="space-y-2">
             <p className="text-[14px] font-semibold uppercase tracking-[0.12em] text-leaf-300/85">AI Insights</p>
-            <AIInsightsCard tips={dashboardData.recommendations} />
+            <AIInsightsCard tips={aiRecommendations} loading={aiLoading} />
           </div>
 
           <div className="space-y-2">
